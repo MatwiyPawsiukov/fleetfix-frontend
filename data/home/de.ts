@@ -6,20 +6,20 @@ export const de: HomeContent = {
   meta: {
     title: "FleetFix — Software für Kfz-Werkstätten",
     description:
-      "Anfragen, Kalender, Kostenvoranschläge, Rechnungen nach deutschen Vorgaben und TÜV-Erinnerungen — die ganze Werkstattarbeit in einer Software.",
+      "Anfragen, Kalender, Angebote, Rechnungen nach deutschem Recht und TÜV-Erinnerungen — die ganze Werkstattarbeit in einer Software.",
     pages: {
       features: {
         title: "Funktionen",
         description:
-          "Kalender nach Bühnen, Kostenvoranschläge, Mechaniker-Ansicht, GoBD-konforme Rechnungen, Reifen- und Teilelager, Berichte für den Inhaber.",
+          "Kalender nach Bühnen, Angebote, Mechaniker-App, GoBD-konforme Rechnungen, Reifen- und Teilelager, Berichte für Inhaber.",
       },
       howItWorks: {
-        title: "So funktioniert's",
+        title: "So geht's",
         description:
           "Der Weg eines Auftrags vom Kundenanruf bis zur bezahlten Rechnung — und die Nachrichten, die der Kunde per SMS und E-Mail erhält.",
       },
       pricing: {
-        title: "Preise",
+        title: "Pläne",
         description:
           "Tarife Start, Pro und Ultimate: feste monatliche Gebühr ohne Provision. 30 Tage kostenlos, ohne Kreditkarte.",
       },
@@ -49,20 +49,20 @@ export const de: HomeContent = {
 
   navLinks: [
     { href: "/features", label: "Funktionen" },
-    { href: "/how-it-works", label: "So funktioniert's" },
+    { href: "/how-it-works", label: "So geht's" },
     { href: "/pricing", label: "Preise" },
     { href: "/faq", label: "FAQ" },
   ],
 
   footer: {
-    tagline: "Werkstattsoftware für Kfz-Betriebe in Deutschland. Gemacht für Werkstätten, nicht für Buchhalter.",
+    tagline: "Software für Kfz-Werkstätten in Deutschland. Für Werkstätten gemacht, nicht für Buchhalter.",
     rights: "© 2026 FleetFix. Alle Rechte vorbehalten.",
     columns: [
       {
         title: "Produkt",
         links: [
           { label: "Funktionen", href: "/features" },
-          { label: "So funktioniert's", href: "/how-it-works" },
+          { label: "So geht's", href: "/how-it-works" },
           { label: "Für wen", href: "/features#roles" },
           { label: "Preise", href: "/pricing" },
           { label: "Kundenportal", href: "/portal" },
@@ -73,7 +73,7 @@ export const de: HomeContent = {
         links: [{ label: "Über uns" }, { label: "Kontakt", href: "/contact" }, { label: "FAQ", href: "/faq" }],
       },
       {
-        title: "Rechtliches",
+        title: "Recht",
         links: [{ label: "Impressum" }, { label: "Datenschutz" }, { label: "AVV" }, { label: "AGB" }],
       },
     ],
@@ -82,9 +82,9 @@ export const de: HomeContent = {
   hero: {
     badgeNew: "Neu",
     badge: "GoBD-konforme Rechnungen",
-    titleStart: "Die ganze Werkstattarbeit —",
+    titleStart: "Ihre Werkstatt —",
     titleAccent: "in einer Software",
-    text: "Anfragen, Kalender nach Bühnen, Kostenvoranschläge, Mechaniker-Ansicht und Rechnungen nach deutschen Vorgaben. Ohne Papier, Excel und Programme aus den 2000ern. Ihre Kunden müssen nichts installieren — sie bekommen nur SMS und E-Mails.",
+    text: "Anfragen, Kalender nach Bühnen, Angebote, Mechaniker-App und Rechnungen nach deutschem Recht. Ohne Papier, Excel und Software von 2000. Kunden installieren nichts — sie bekommen nur SMS und E-Mails.",
     ctaPrimary: "30 Tage kostenlos starten",
     ctaSecondary: "So funktioniert's",
     highlights: ["30 Tage kostenlos", "Ohne Kreditkarte", "Server in Deutschland"],
@@ -94,54 +94,54 @@ export const de: HomeContent = {
     aria: "Garantien",
     items: [
       { icon: "shield", label: "DSGVO + AVV-Vertrag" },
-      { icon: "receipt", label: "GoBD-konforme Rechnungen" },
+      { icon: "receipt", label: "GoBD-Rechnungen" },
       { icon: "globe", label: "Server in Deutschland" },
-      { icon: "lock", label: "2FA für den Inhaber" },
+      { icon: "lock", label: "2FA für Inhaber" },
     ],
   },
 
   problems: {
     eyebrow: "Warum FleetFix",
-    title: "Kleine Werkstätten verlieren Geld im Chaos",
+    title: "Kleine Werkstätten verlieren im Chaos viel Geld",
     text: "Verlorene Anfragen, fehlerhafte Rechnungen und Kunden, die den TÜV vergessen. FleetFix schließt diese Lücken.",
     items: [
       {
-        before: "Anfragen im Notizblock, in WhatsApp und auf Zetteln",
+        before: "Anfragen im Heft, in WhatsApp und auf Zetteln",
         after: "Alle Anfragen in einer Liste — mit Quelle",
       },
       {
-        before: "Der Mechaniker weiß nicht, was als Nächstes ansteht",
-        after: "Eigene Aufgabenliste auf dem Tablet mit großen Buttons",
+        before: "Der Mechaniker weiß nicht weiter",
+        after: "Eigene Aufgabenliste auf dem Tablet mit großen, klaren Buttons",
       },
       {
-        before: "Rechnungen von Hand in Word — mit Fehlern",
+        before: "Rechnungen in Word — voller Fehler",
         after: "Rechnung mit einem Klick, GoBD-konform",
       },
       {
         before: "Kunden vergessen TÜV und Reifenwechsel",
-        after: "Automatische SMS-Erinnerungen, die Termine bringen",
+        after: "Automatische SMS-Erinnerungen, die neue Termine bringen",
       },
     ],
   },
 
   workflow: {
-    eyebrow: "So funktioniert's",
+    eyebrow: "So geht's",
     title: "Vom Kundenanruf bis zur bezahlten Rechnung",
     text: "Jeder Auftrag durchläuft einen klaren Weg. Die Reparatur beginnt erst nach der dokumentierten Freigabe durch den Kunden.",
     steps: [
       { label: "Anfrage", hint: "Telefon, Website, WhatsApp, E-Mail" },
-      { label: "Termin", hint: "Uhrzeit + Bühne + Mechaniker" },
-      { label: "Annahme", hint: "Kilometerstand, Tank, Fotos, Unterschrift" },
-      { label: "Kostenvoranschlag", hint: "Kundenfreigabe dokumentiert", accent: true },
-      { label: "In Arbeit", hint: "Zeiterfassung des Mechanikers" },
-      { label: "Fertig", hint: "SMS „Ihr Auto ist fertig“" },
+      { label: "Termin", hint: "Zeit + Bühne + Monteur" },
+      { label: "Annahme", hint: "Km, Tank, Fotos, Unterschrift" },
+      { label: "Angebot", hint: "Kundenfreigabe dokumentiert", accent: true },
+      { label: "In Arbeit", hint: "Zeiterfassung läuft" },
+      { label: "Fertig", hint: "SMS „Auto ist fertig“" },
       { label: "Rechnung", hint: "Lückenlose Nummer, PDF" },
-      { label: "Abgeschlossen", hint: "Zahlung erfasst" },
+      { label: "Erledigt", hint: "Zahlung erfasst" },
     ],
     rules: [
       {
         title: "15-%-Regel",
-        text: "Die Summe ist während der Reparatur um mehr als 15 % gestiegen? Die Software stoppt den Auftrag und fordert eine neue Freigabe an.",
+        text: "Mehr als 15 % über dem Angebot? Die Software stoppt den Auftrag sofort und fordert beim Kunden eine neue Freigabe an.",
       },
       {
         title: "Keine Doppelbuchungen",
@@ -149,30 +149,30 @@ export const de: HomeContent = {
       },
       {
         title: "Live-Updates",
-        text: "Der Mechaniker tippt auf „Fertig“ — die Annahme sieht es innerhalb einer Sekunde auf dem Bildschirm, ohne neu zu laden.",
+        text: "Der Mechaniker tippt auf „Fertig“ — die Annahme sieht es nach einer Sekunde auf dem eigenen Bildschirm, ohne Neuladen.",
       },
     ],
   },
 
   features: {
     eyebrow: "Funktionen",
-    title: "Alles, was eine Werkstatt täglich braucht",
-    text: "Vom ersten Anruf bis zum Export für den Steuerberater — ohne zusätzliche Programme und Tabellen.",
+    title: "Alles für den Werkstattalltag",
+    text: "Vom ersten Anruf bis zum Steuerberater-Export — ohne Extra-Programme und Tabellen.",
     items: [
       {
         icon: "calendar",
         title: "Kalender nach Bühnen",
-        text: "Tages- und Wochenansicht, eine Spalte pro Hebebühne oder Mechaniker. Termin verschieben — die Kollegen sehen es sofort.",
+        text: "Tag und Woche, eine Spalte pro Bühne oder Mechaniker. Termin verschieben — Kollegen sehen es sofort.",
       },
       {
         icon: "clipboard",
-        title: "Auftrag und Kostenvoranschlag",
+        title: "Aufträge und Angebote",
         text: "Arbeiten, Teile und Kleinmaterial. Die Freigabe wird dokumentiert: wie, wer und wann. Ab 15 % Mehrkosten — neue Freigabe.",
       },
       {
         icon: "wrench",
-        title: "Mechaniker-Ansicht",
-        text: "Nur die eigenen Aufgaben für heute: „Start“, „Pause“, „Fertig“, „Neues Problem gefunden“. Die Zeit läuft automatisch mit.",
+        title: "Mechaniker-App",
+        text: "Nur die eigenen Aufgaben für heute: „Start“, „Pause“, „Fertig“, „Neues Problem gefunden“. Die Arbeitszeit läuft automatisch mit.",
       },
       {
         icon: "receipt",
@@ -188,7 +188,7 @@ export const de: HomeContent = {
       {
         icon: "tire",
         title: "Reifenlager",
-        text: "Regal, Fach, Platz. Finden Sie „die Reifen von Herrn Müller“ in zwei Sekunden. Profil unter 3 mm — Hinweis im Kostenvoranschlag.",
+        text: "Regal, Fach, Platz. „Wo sind Herrn Müllers Reifen?“ — in zwei Sekunden. Profil < 3 mm — Hinweis ins Angebot.",
         plan: "Pro",
       },
       {
@@ -199,8 +199,8 @@ export const de: HomeContent = {
       },
       {
         icon: "chart",
-        title: "Berichte für den Inhaber",
-        text: "Umsatz, Durchschnittsrechnung, Produktivität der Mechaniker, Auslastung der Bühnen und woher die Kunden kommen.",
+        title: "Berichte für Inhaber",
+        text: "Umsatz, Ø-Rechnung, Produktivität der Mechaniker, Auslastung der Bühnen und woher Kunden kommen.",
         plan: "Pro",
       },
     ],
@@ -209,40 +209,40 @@ export const de: HomeContent = {
   roles: {
     eyebrow: "Für wen",
     title: "Jeder sieht nur, was er braucht",
-    text: "Rollen werden auf dem Server geprüft: Mechaniker sehen keine Rechnungen und Berichte, der Inhaber sieht alles.",
+    text: "Rollen prüft der Server: Mechaniker sehen keine Rechnungen und Berichte, der Inhaber alles.",
     items: [
       {
         id: "owner",
         title: "Inhaber",
-        subtitle: "Werkstattleitung",
+        subtitle: "Werkstattchef",
         icon: "chart",
         points: [
           "Preise, Stundensätze und Teileaufschlag",
           "Mitarbeiter und ihre Rollen",
-          "Berichte: Umsatz, Stunden, Bühnen",
-          "Export für den Steuerberater",
+          "Berichte: Umsatz, Zeit, Bühnen",
+          "Export für Steuerberater",
         ],
       },
       {
         id: "reception",
         title: "Serviceannahme",
-        subtitle: "Mitarbeiter an der Annahme",
+        subtitle: "Am Kundenempfang",
         icon: "inbox",
         points: [
-          "Anfragen und Kundensuche nach Kennzeichen",
+          "Anfragen, Suche nach Kennzeichen",
           "Kalender und Terminvergabe",
-          "Kostenvoranschläge und Freigaben",
-          "Rechnungen und Zahlungserfassung",
+          "Angebote und dokumentierte Freigaben",
+          "Rechnungen und Zahlungen",
         ],
       },
       {
         id: "mechanic",
         title: "Mechaniker",
-        subtitle: "Mitarbeiter in der Werkstatt",
+        subtitle: "In der Werkstatt",
         icon: "wrench",
         points: [
           "Eigene Aufgaben für heute",
-          "Checkliste aus dem Kostenvoranschlag",
+          "Checkliste aus dem Angebot",
           "Fotos und Notizen zum Auftrag",
           "Arbeitszeit starten / stoppen",
         ],
@@ -253,44 +253,44 @@ export const de: HomeContent = {
   messages: {
     eyebrow: "Für Ihre Kunden",
     title: "Ihre Kunden installieren nichts",
-    text: "Sie rufen an, schreiben per WhatsApp oder kommen vorbei — wie gewohnt. Danach erhalten sie nur kurze SMS und E-Mails — und kommen wieder zu Ihnen.",
+    text: "Sie rufen an, schreiben per WhatsApp oder kommen vorbei, wie gewohnt. Danach bekommen sie nur kurze SMS und E-Mails — und kommen wieder.",
     points: [
-      { icon: "calendar", text: "Terminbestätigung und Erinnerung 24 Stunden vorher" },
+      { icon: "calendar", text: "Terminbestätigung und Erinnerung 24 h vorher" },
       { icon: "receipt", text: "Rechnung als PDF mit Ihrem Logo per E-Mail" },
       { icon: "bell", text: "TÜV, Service und Saisonreifen — nur mit Einwilligung (DSGVO)" },
-      { icon: "clock", text: "Nachrichten nur während der Geschäftszeiten, 9–19 Uhr" },
+      { icon: "clock", text: "Nachrichten nur zu Geschäftszeiten, 9–19 Uhr" },
     ],
     phoneAria: "Beispiel-SMS, die Kunden der Werkstatt erhalten",
     sms: [
-      { time: "09:12", text: "Ihr Termin am Do, 14.11. um 10:00 Uhr ist bestätigt. Autohaus Weber" },
-      { time: "13:47", text: "Ihr Auto M-ÜL 47 ist fertig. Die Rechnung wurde per E-Mail gesendet." },
-      { time: "10:00", text: "Ihr TÜV ist bald fällig (Dezember). Termin vereinbaren? Antworten Sie mit „JA“." },
+      { time: "09:12", text: "Ihr Termin am Do, 14.11. um 10:00 ist bestätigt. Autohaus Weber" },
+      { time: "13:47", text: "Ihr Auto M-ÜL 47 ist fertig. Rechnung per E-Mail gesendet." },
+      { time: "10:00", text: "TÜV ist bald fällig (Dezember). Termin buchen? Antworten Sie „JA“." },
     ],
     reply: "JA 👍",
   },
 
   explore: {
     eyebrow: "Mehr erfahren",
-    title: "So arbeitet FleetFix in Ihrer Werkstatt",
+    title: "Sehen Sie, wie FleetFix in Ihrer eigenen Werkstatt arbeitet",
     more: "Mehr erfahren",
     cards: [
       {
         href: "/features",
         icon: "clipboard",
         title: "Funktionen",
-        text: "Kalender, Kostenvoranschläge, Mechaniker-Ansicht, GoBD-Rechnungen und Lager — was FleetFix kann und für wen.",
+        text: "Kalender, Angebote, Mechaniker-App, Rechnungen und Lager — was FleetFix alles kann.",
       },
       {
         href: "/how-it-works",
         icon: "wrench",
-        title: "So funktioniert's",
-        text: "Der Weg eines Auftrags vom Anruf bis zur Zahlung und die Nachrichten, die der Kunde erhält.",
+        title: "So geht's",
+        text: "Vom Anruf bis zur Zahlung: Ablauf eines Auftrags und SMS an Kunden.",
       },
       {
         href: "/pricing",
         icon: "receipt",
         title: "Preise",
-        text: "Start, Pro und Ultimate: fester Monatspreis, ohne Provision und versteckte Kosten.",
+        text: "Start, Pro und Ultimate: fester Monatspreis, ohne Provision und Extras.",
       },
     ],
   },
@@ -300,51 +300,51 @@ export const de: HomeContent = {
     title: "Einfaches Abo ohne Provision",
     text: "Das Geld Ihrer Kunden geht direkt auf Ihr Konto. Sie zahlen nur einen festen monatlichen Betrag.",
     popular: "Am beliebtesten",
-    perMonth: "/Monat",
-    tryPlan: "{plan} kostenlos testen",
+    perMonth: "/Mon.",
+    tryPlan: "{plan} 30 Tage kostenlos testen",
     note: "30 Tage kostenlos, ohne Kreditkarte · SMS-Paket im Tarif enthalten · Preise zzgl. MwSt",
     plans: [
       {
         name: "Start",
         price: 39,
-        staff: "bis zu 3 Mitarbeiter",
+        staff: "bis 3 Mitarbeiter",
         description: "Für kleine Werkstätten, die Ordnung schaffen wollen.",
         features: [
-          "Anfragen und Kunden",
+          "Anfragen, Kunden",
           "Kalender nach Bühnen",
-          "Aufträge und Kostenvoranschläge",
+          "Aufträge und Angebote",
           "GoBD-konforme Rechnungen",
-          "Mechaniker-Ansicht",
+          "Mechaniker-App",
         ],
         featured: false,
       },
       {
         name: "Pro",
         price: 40,
-        staff: "bis zu 15 Mitarbeiter",
+        staff: "bis 15 Mitarbeiter",
         description: "Für Werkstätten, die an Stammkunden verdienen wollen.",
         features: [
           "Alles aus Start",
           "Teile- und Reifenlager",
-          "Erinnerungen: TÜV, Service, Reifen",
-          "Berichte für den Inhaber",
-          "Export für den Steuerberater",
+          "Erinnerung: TÜV, Service, Reifen",
+          "Berichte für Inhaber",
+          "Export für Steuerberater",
         ],
-        featured: true,
+        featured: false,
       },
       {
         name: "Ultimate",
         price: 80,
-        staff: "Unbegrenzte Anzahl an Mitarbeitern",
+        staff: "Unbegrenzt viele Mitarbeiter",
         description: "Für große Autohäuser und Werkstattketten.",
         features: [
           "Alles aus Pro",
           "Kalender nach Bühnen",
-          "Aufträge und Kostenvoranschläge",
+          "Aufträge und Angebote",
           "GoBD-konforme Rechnungen",
-          "Mechaniker-Ansicht",
+          "Mechaniker-App",
         ],
-        featured: false,
+        featured: true,
       },
     ],
   },
@@ -355,23 +355,23 @@ export const de: HomeContent = {
     items: [
       {
         q: "Müssen meine Kunden etwas installieren?",
-        a: "Nein. FleetFix ist eine Arbeitssoftware nur für Ihre Werkstattmitarbeiter. Kunden erhalten lediglich SMS oder E-Mails: Terminbestätigung, „Auto ist fertig“ und die Rechnung als PDF.",
+        a: "Nein. FleetFix ist Software nur für Werkstattmitarbeiter. Kunden bekommen nur SMS oder E-Mails: Terminbestätigung, „Auto ist fertig“ und die Rechnung als PDF.",
       },
       {
-        q: "Erfüllen die Rechnungen die deutschen Anforderungen?",
-        a: "Die Rechnungen enthalten alle Pflichtangaben, die Nummern sind fortlaufend und lückenlos, Korrekturen erfolgen ausschließlich per Stornorechnung (GoBD). Die Kleinunternehmerregelung (§ 19 UStG) wird unterstützt.",
+        q: "Sind die Rechnungen nach deutschem Recht?",
+        a: "Rechnungen haben alle Pflichtangaben, die Nummern sind lückenlos fortlaufend, Korrekturen nur per Stornorechnung (GoBD). Kleinunternehmer (§ 19 UStG) werden unterstützt.",
       },
       {
-        q: "Was passiert mit unseren Daten, wenn wir nicht mehr zahlen?",
+        q: "Was passiert mit den Daten, wenn wir nicht zahlen?",
         a: "Nach 14 Tagen wechselt die Software in den Nur-Lese-Modus: Alles bleibt sichtbar und exportierbar. Ihre Daten werden wegen Nichtzahlung niemals gelöscht — Sie brauchen sie für das Finanzamt.",
       },
       {
-        q: "Wo werden die Daten gespeichert?",
+        q: "Wo liegen die Daten?",
         a: "Server und Datenbanken stehen in Deutschland. Die Daten jeder Werkstatt sind vollständig getrennt, und mit FleetFix wird ein AVV gemäß DSGVO abgeschlossen.",
       },
       {
         q: "Was kosten SMS?",
-        a: "Jeder Tarif enthält ein monatliches SMS-Paket. Darüber hinaus wird jede Nachricht einzeln abgerechnet.",
+        a: "Jeder Tarif enthält ein monatliches SMS-Paket. Darüber hinaus zahlen Sie pro einzelne Nachricht.",
       },
     ],
   },
@@ -379,7 +379,7 @@ export const de: HomeContent = {
   contact: {
     eyebrow: "Kontakt",
     title: "Sprechen Sie uns an",
-    text: "Fragen zu Tarifen, einer Demo oder dem Umstieg von einer anderen Software? Schreiben oder rufen Sie uns an — wir antworten innerhalb eines Werktags.",
+    text: "Fragen zu Tarifen, Demo oder Umstieg von anderer Software? Schreiben oder rufen Sie an — wir antworten innerhalb eines Werktags.",
     items: [
       { icon: "message", label: "E-Mail", value: "hello@fleetfix.de", href: "mailto:hello@fleetfix.de" },
       { icon: "phone", label: "Telefon", value: "+49 30 1234 5678", href: "tel:+493012345678" },
@@ -389,15 +389,15 @@ export const de: HomeContent = {
   },
 
   cta: {
-    title: "Bringen Sie noch diese Woche Ordnung in Ihre Werkstatt",
-    text: "Registrierung in 2 Minuten. 30 Tage voller Zugriff — ohne Kreditkarte und ohne Verpflichtung.",
-    register: "Werkstatt registrieren",
+    title: "Noch diese Woche Ordnung in die Werkstatt",
+    text: "Registrierung in 2 Minuten. 30 Tage voller Zugriff — ohne Karte und ohne Verpflichtung.",
+    register: "Werkstatt anmelden",
     demo: "Demo anfragen",
   },
 
   preview: {
     aria: "Beispiel des FleetFix-Kalenders: heutige Termine nach Bühnen",
-    bays: ["Bühne 1", "Bühne 2", "Bühne 3", "Reifenservice"],
+    bays: ["Bühne 1", "Bühne 2", "Bühne 3", "Reifen"],
     sidebar: {
       requests: "Anfragen",
       calendar: "Kalender",
@@ -423,14 +423,14 @@ export const de: HomeContent = {
     statuses: {
       booked: "Gebucht",
       received: "Angenommen",
-      estimate: "Kostenvoranschlag",
+      estimate: "Angebot",
       inProgress: "In Arbeit",
       waitingParts: "Wartet auf Teile",
       done: "Fertig",
     },
     issueTitle: "Neues Problem gefunden",
-    issueText: "S-MU 2021 · Bremsscheiben verschlissen. Zusätzlicher Kostenvoranschlag nötig.",
+    issueText: "S-MU 2021 · Scheiben abgenutzt. Extra-Angebot nötig.",
     smsTitle: "SMS gesendet",
-    smsText: "„Ihr Auto M-ÜL 47 ist fertig. Wir freuen uns auf Sie!“",
+    smsText: "„Ihr Auto M-ÜL 47 ist fertig. Bis gleich!“",
   },
 };

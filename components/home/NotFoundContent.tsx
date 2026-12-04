@@ -35,10 +35,10 @@ const texts: Record<
     ],
   },
   de: {
-    title: "Diese Seite ist gerade in der Werkstatt",
-    text: "Vielleicht hat sich ein Tippfehler eingeschlichen oder die Seite ist umgezogen. Starten Sie am besten auf der Startseite.",
+    title: "Diese Seite ist in der Werkstatt",
+    text: "Vielleicht ein Tippfehler in der Adresse, oder die Seite ist umgezogen. Starten Sie auf der Startseite.",
     home: "Zur Startseite",
-    contact: "Kontakt aufnehmen",
+    contact: "Schreiben Sie uns",
     homeAria: "FleetFix — zur Startseite",
     suggestions: "Vielleicht suchen Sie",
     links: [

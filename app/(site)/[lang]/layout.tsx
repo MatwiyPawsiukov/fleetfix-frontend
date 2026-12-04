@@ -26,7 +26,14 @@ export default async function SiteLayout({ children, params }: LayoutProps<"/[la
   return (
     <>
       <HtmlLang lang={locale} />
-      <Header locale={locale} t={t.header} navLinks={t.navLinks} />
+      <Header
+        locale={locale}
+        t={t.header}
+        navLinks={t.navLinks}
+        others={locales
+          .filter((l) => l !== locale)
+          .map((l) => ({ t: getHomeContent(l).header, navLinks: getHomeContent(l).navLinks }))}
+      />
       <main className="flex-1">{children}</main>
       <Footer locale={locale} />
     </>
