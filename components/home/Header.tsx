@@ -3,21 +3,57 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navLinks } from "@/data/home";
+import type { HomeContent } from "@/data/home";
+import { localeLabels, localizePath, locales, stripLocale, type Locale } from "@/lib/i18n";
 import { Icon } from "./icons";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 
-function isActive(pathname: string, href: string) {
-  return pathname === href || pathname.startsWith(`${href}/`);
+type HeaderProps = {
+  locale: Locale;
+  t: HomeContent["header"];
+  navLinks: HomeContent["navLinks"];
+};
+
+function isActive(path: string, href: string) {
+  return path === href || path.startsWith(`${href}/`);
 }
 
-export function Header() {
-  const pathname = usePathname();
+function LanguageSwitcher({ locale, path, label }: { locale: Locale; path: string; label: string }) {
+  return (
+    <nav aria-label={label} className="flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold dark:bg-slate-800">
+      {locales.map((l) => {
+        const current = l === locale;
+        return (
+          <Link
+            key={l}
+            href={localizePath(path, l)}
+            hrefLang={l}
+            lang={l}
+            aria-current={current ? "true" : undefined}
+            className={`rounded-md px-2 py-1 transition-colors ${
+              current
+                ? "bg-white text-ink shadow-sm dark:bg-slate-700 dark:text-white"
+                : "text-slate-500 hover:text-ink dark:text-slate-400 dark:hover:text-white"
+            }`}
+          >
+            {localeLabels[l]}
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
+export function Header({ locale, t, navLinks }: HeaderProps) {
+  // Path without the locale prefix ("/de/pricing" → "/pricing"). Ukrainian pages are
+  // served from /uk/* through a rewrite, so the server sees "/uk/pricing" while the
+  // browser shows "/pricing" — stripping the prefix keeps both renders identical.
+  const path = stripLocale(usePathname());
   // The menu remembers the page it was opened on, so it closes by itself
   // as soon as the route changes (link click, back button, etc.).
   const [menuOpenedOn, setMenuOpenedOn] = useState<string | null>(null);
-  const open = menuOpenedOn === pathname;
+  const open = menuOpenedOn === path;
   const closeMenu = () => setMenuOpenedOn(null);
   const [scrolled, setScrolled] = useState(false);
 
@@ -44,18 +80,18 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        <Link href="/" aria-label="FleetFix — на головну" className="shrink-0">
+        <Link href={localizePath("/", locale)} aria-label={t.homeAria} className="shrink-0">
           <Logo />
         </Link>
 
-        <nav aria-label="Головне меню" className="hidden lg:block">
+        <nav aria-label={t.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             {navLinks.map((link) => {
-              const active = isActive(pathname, link.href);
+              const active = isActive(path, link.href);
               return (
                 <li key={link.href}>
                   <Link
-                    href={link.href}
+                    href={localizePath(link.href, locale)}
                     aria-current={active ? "page" : undefined}
                     className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
                       active
@@ -72,29 +108,31 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-2 lg:flex">
-          <ThemeToggle />
+          <LanguageSwitcher locale={locale} path={path} label={t.languageAria} />
+          <ThemeToggle label={t.themeAria} title={t.themeTitle} />
           <Link
             href="/login"
             className="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            Увійти
+            {t.login}
           </Link>
           <Link
             href="/register"
             className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-brand-600/30 transition-colors hover:bg-brand-700"
           >
-            Спробувати безкоштовно
+            {t.tryFree}
           </Link>
         </div>
 
         <div className="-mr-2 flex items-center gap-1 lg:hidden">
-          <ThemeToggle />
+          <LanguageSwitcher locale={locale} path={path} label={t.languageAria} />
+          <ThemeToggle label={t.themeAria} title={t.themeTitle} />
           <button
             type="button"
-            onClick={() => setMenuOpenedOn(open ? null : pathname)}
+            onClick={() => setMenuOpenedOn(open ? null : path)}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            aria-label={open ? "Закрити меню" : "Відкрити меню"}
+            aria-label={open ? t.closeMenu : t.openMenu}
             className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <Icon name={open ? "close" : "menu"} className="size-6" />
@@ -107,14 +145,14 @@ export function Header() {
           id="mobile-menu"
           className="border-t border-slate-200 bg-white px-5 pb-6 pt-3 sm:px-8 lg:hidden dark:border-slate-800 dark:bg-slate-950"
         >
-          <nav aria-label="Мобільне меню">
+          <nav aria-label={t.mobileNav}>
             <ul className="flex flex-col">
               {navLinks.map((link) => {
-                const active = isActive(pathname, link.href);
+                const active = isActive(path, link.href);
                 return (
                   <li key={link.href}>
                     <Link
-                      href={link.href}
+                      href={localizePath(link.href, locale)}
                       onClick={closeMenu}
                       aria-current={active ? "page" : undefined}
                       className={`block rounded-lg px-3 py-3 text-base font-medium ${
@@ -136,14 +174,14 @@ export function Header() {
               onClick={closeMenu}
               className="rounded-lg border border-slate-200 px-4 py-3 text-center text-sm font-semibold text-slate-700 dark:border-slate-700 dark:text-slate-200"
             >
-              Увійти
+              {t.login}
             </Link>
             <Link
               href="/register"
               onClick={closeMenu}
               className="rounded-lg bg-brand-600 px-4 py-3 text-center text-sm font-semibold text-white"
             >
-              Спробувати безкоштовно
+              {t.tryFree}
             </Link>
           </div>
         </div>

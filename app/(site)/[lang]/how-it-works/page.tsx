@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
 import { CallToAction, CustomerMessages, Workflow } from "@/components/home/sections";
+import { pageMetadata, resolveLocale } from "../locale";
 
-export const metadata: Metadata = {
-  title: "Як це працює",
-  description:
-    "Шлях замовлення від дзвінка клієнта до оплаченого рахунку та повідомлення, які клієнт отримує по SMS і email.",
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/how-it-works">): Promise<Metadata> {
+  return pageMetadata(params, "howItWorks");
+}
 
-export default function HowItWorksPage() {
+export default async function HowItWorksPage({ params }: PageProps<"/[lang]/how-it-works">) {
+  const locale = await resolveLocale(params);
   return (
     <>
-      <Workflow titleAs="h1" />
-      <CustomerMessages />
-      <CallToAction />
+      <Workflow locale={locale} titleAs="h1" />
+      <CustomerMessages locale={locale} />
+      <CallToAction locale={locale} />
     </>
   );
 }

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
 import { CallToAction, Faq, Pricing } from "@/components/home/sections";
+import { pageMetadata, resolveLocale } from "../locale";
 
-export const metadata: Metadata = {
-  title: "Тарифи",
-  description: "Тарифи Start і Pro: фіксована щомісячна підписка без комісій. 30 днів безкоштовно, без картки.",
-};
+export async function generateMetadata({ params }: PageProps<"/[lang]/pricing">): Promise<Metadata> {
+  return pageMetadata(params, "pricing");
+}
 
-export default function PricingPage() {
+export default async function PricingPage({ params }: PageProps<"/[lang]/pricing">) {
+  const locale = await resolveLocale(params);
   return (
     <>
-      <Pricing titleAs="h1" />
-      <Faq />
-      <CallToAction />
+      <Pricing locale={locale} titleAs="h1" />
+      <Faq locale={locale} />
+      <CallToAction locale={locale} />
     </>
   );
 }

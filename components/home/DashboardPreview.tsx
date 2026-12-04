@@ -1,8 +1,12 @@
+import { getHomeContent, type HomeContent } from "@/data/home";
+import type { Locale } from "@/lib/i18n";
 import { Icon, type IconName } from "./icons";
 
 // Static mock of the workshop calendar — illustration only, no data fetching.
+// Layout lives here; the texts come from the locale dictionary (preview.*).
 
-const bays = ["Бокс 1", "Бокс 2", "Бокс 3", "Шиномонтаж"];
+type PreviewText = HomeContent["preview"];
+
 const hours = ["08:00", "09:00", "10:00", "11:00", "12:00", "13:00"];
 
 type Slot = {
@@ -10,21 +14,21 @@ type Slot = {
   start: number; // hours after 08:00
   length: number; // hours
   plate: string;
-  job: string;
+  job: keyof PreviewText["jobs"];
   tone: "blue" | "amber" | "emerald" | "violet" | "slate";
-  status: string;
+  status: keyof PreviewText["statuses"];
 };
 
 const slots: Slot[] = [
-  { bay: 0, start: 0, length: 2, plate: "M-AB 1234", job: "Inspektion", tone: "emerald", status: "В роботі" },
-  { bay: 0, start: 2.5, length: 1.5, plate: "B-KL 552", job: "Гальма, перед", tone: "blue", status: "Записано" },
-  { bay: 1, start: 0.5, length: 1, plate: "HH-TS 87", job: "Огляд підвіски", tone: "violet", status: "Кошторис" },
-  { bay: 1, start: 2, length: 3, plate: "S-MU 2021", job: "Заміна зчеплення", tone: "amber", status: "Чекає запчастини" },
-  { bay: 2, start: 1, length: 1.5, plate: "K-RT 900", job: "Діагностика", tone: "blue", status: "Прийнято" },
-  { bay: 2, start: 3, length: 2, plate: "F-DE 318", job: "Олива + фільтри", tone: "slate", status: "Записано" },
-  { bay: 3, start: 0, length: 1, plate: "M-ÜL 47", job: "Сезонні шини", tone: "emerald", status: "Готово" },
-  { bay: 3, start: 1.5, length: 1, plate: "N-OP 66", job: "Сезонні шини", tone: "blue", status: "Записано" },
-  { bay: 3, start: 3, length: 1, plate: "A-ZZ 13", job: "Балансування", tone: "slate", status: "Записано" },
+  { bay: 0, start: 0, length: 2, plate: "M-AB 1234", job: "inspection", tone: "emerald", status: "inProgress" },
+  { bay: 0, start: 2.5, length: 1.5, plate: "B-KL 552", job: "brakes", tone: "blue", status: "booked" },
+  { bay: 1, start: 0.5, length: 1, plate: "HH-TS 87", job: "suspension", tone: "violet", status: "estimate" },
+  { bay: 1, start: 2, length: 3, plate: "S-MU 2021", job: "clutch", tone: "amber", status: "waitingParts" },
+  { bay: 2, start: 1, length: 1.5, plate: "K-RT 900", job: "diagnostics", tone: "blue", status: "received" },
+  { bay: 2, start: 3, length: 2, plate: "F-DE 318", job: "oil", tone: "slate", status: "booked" },
+  { bay: 3, start: 0, length: 1, plate: "M-ÜL 47", job: "tires", tone: "emerald", status: "done" },
+  { bay: 3, start: 1.5, length: 1, plate: "N-OP 66", job: "tires", tone: "blue", status: "booked" },
+  { bay: 3, start: 3, length: 1, plate: "A-ZZ 13", job: "balancing", tone: "slate", status: "booked" },
 ];
 
 const tones: Record<Slot["tone"], string> = {
@@ -37,16 +41,18 @@ const tones: Record<Slot["tone"], string> = {
 
 const ROW = 52; // px per hour
 
-const sidebar: { icon: IconName; label: string; badge?: string; active?: boolean }[] = [
-  { icon: "inbox", label: "Заявки", badge: "3" },
-  { icon: "calendar", label: "Календар", active: true },
-  { icon: "clipboard", label: "Замовлення" },
-  { icon: "receipt", label: "Рахунки" },
-  { icon: "tire", label: "Шини" },
-  { icon: "chart", label: "Звіти" },
+const sidebar: { icon: IconName; key: keyof PreviewText["sidebar"]; badge?: string; active?: boolean }[] = [
+  { icon: "inbox", key: "requests", badge: "3" },
+  { icon: "calendar", key: "calendar", active: true },
+  { icon: "clipboard", key: "orders" },
+  { icon: "receipt", key: "invoices" },
+  { icon: "tire", key: "tires" },
+  { icon: "chart", key: "reports" },
 ];
 
-export function DashboardPreview() {
+export function DashboardPreview({ locale }: { locale: Locale }) {
+  const t = getHomeContent(locale).preview;
+  const bays = t.bays;
   return (
     <div className="relative">
       {/* Glow */}
@@ -57,7 +63,7 @@ export function DashboardPreview() {
 
       <div
         role="img"
-        aria-label="Приклад календаря FleetFix: записи по боксах на сьогодні"
+        aria-label={t.aria}
         className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/40"
       >
         {/* Window chrome */}
@@ -75,13 +81,13 @@ export function DashboardPreview() {
           <aside className="hidden w-40 shrink-0 border-r border-slate-100 bg-slate-50/50 p-3 sm:block dark:border-slate-800 dark:bg-slate-950/40">
             {sidebar.map((item) => (
               <div
-                key={item.label}
+                key={item.key}
                 className={`mb-1 flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium ${
                   item.active ? "bg-white text-brand-700 shadow-sm ring-1 ring-slate-200 dark:bg-slate-800 dark:text-brand-300 dark:ring-slate-700" : "text-slate-500 dark:text-slate-400"
                 }`}
               >
                 <Icon name={item.icon} className="size-4" />
-                <span className="flex-1">{item.label}</span>
+                <span className="flex-1">{t.sidebar[item.key]}</span>
                 {item.badge && (
                   <span className="rounded-full bg-brand-600 px-1.5 text-[10px] font-semibold leading-4 text-white">
                     {item.badge}
@@ -95,12 +101,12 @@ export function DashboardPreview() {
           <div className="min-w-0 flex-1 p-4">
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <p className="text-sm font-semibold text-ink dark:text-white">Сьогодні, четвер</p>
-                <p className="text-[11px] text-slate-400 dark:text-slate-500">9 записів · 4 бокси</p>
+                <p className="text-sm font-semibold text-ink dark:text-white">{t.today}</p>
+                <p className="text-[11px] text-slate-400 dark:text-slate-500">{t.summary}</p>
               </div>
               <div className="flex rounded-lg bg-slate-100 p-0.5 text-[11px] font-medium dark:bg-slate-800">
-                <span className="rounded-md bg-white px-2.5 py-1 text-ink shadow-sm dark:bg-slate-700 dark:text-white">День</span>
-                <span className="px-2.5 py-1 text-slate-500 dark:text-slate-400">Тиждень</span>
+                <span className="rounded-md bg-white px-2.5 py-1 text-ink shadow-sm dark:bg-slate-700 dark:text-white">{t.day}</span>
+                <span className="px-2.5 py-1 text-slate-500 dark:text-slate-400">{t.week}</span>
               </div>
             </div>
 
@@ -143,10 +149,10 @@ export function DashboardPreview() {
                       >
                         <span className="absolute inset-y-0 left-0 w-0.5 bg-(--bar)" />
                         <p className="truncate font-mono text-[10px] font-semibold">{s.plate}</p>
-                        <p className="truncate text-[10px] opacity-80">{s.job}</p>
+                        <p className="truncate text-[10px] opacity-80">{t.jobs[s.job]}</p>
                         {s.length >= 1.5 && (
                           <p className="mt-0.5 truncate text-[9px] font-medium uppercase tracking-wide opacity-60">
-                            {s.status}
+                            {t.statuses[s.status]}
                           </p>
                         )}
                       </div>
@@ -165,9 +171,9 @@ export function DashboardPreview() {
             <Icon name="wrench" className="size-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-ink dark:text-white">Знайдено нову проблему</p>
+            <p className="text-xs font-semibold text-ink dark:text-white">{t.issueTitle}</p>
             <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-              S-MU 2021 · знос дисків. Потрібен додатковий кошторис.
+              {t.issueText}
             </p>
           </div>
         </div>
@@ -179,9 +185,9 @@ export function DashboardPreview() {
             <Icon name="message" className="size-4" />
           </span>
           <div className="min-w-0">
-            <p className="text-xs font-semibold text-ink dark:text-white">SMS надіслано</p>
+            <p className="text-xs font-semibold text-ink dark:text-white">{t.smsTitle}</p>
             <p className="mt-0.5 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-              «Ваша машина M-ÜL 47 готова. Чекаємо на вас!»
+              {t.smsText}
             </p>
           </div>
         </div>
