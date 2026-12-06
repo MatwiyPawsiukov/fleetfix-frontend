@@ -351,27 +351,27 @@ export const de: HomeContent = {
 
   faq: {
     eyebrow: "FAQ",
-    title: "Häufige Fragen",
+    title: "Häufig gestellte Fragen",
     items: [
       {
         q: "Müssen meine Kunden etwas installieren?",
-        a: "Nein. FleetFix ist Software nur für Werkstattmitarbeiter. Kunden bekommen nur SMS oder E-Mails: Terminbestätigung, „Auto ist fertig“ und die Rechnung als PDF.",
+        a: "Nein, FleetFix bietet keine Dienstleistungen an den Kunden an, nur Werkstädte haben FleetFix zu verfügung" 
       },
       {
         q: "Sind die Rechnungen nach deutschem Recht?",
-        a: "Rechnungen haben alle Pflichtangaben, die Nummern sind lückenlos fortlaufend, Korrekturen nur per Stornorechnung (GoBD). Kleinunternehmer (§ 19 UStG) werden unterstützt.",
+        a: "Ja, von allen Rechnungen werden die Steuern abgenommen, nebenbei werden alle finanzielle Regeln gefolgt",
       },
       {
-        q: "Was passiert mit den Daten, wenn wir nicht zahlen?",
-        a: "Nach 14 Tagen wechselt die Software in den Nur-Lese-Modus: Alles bleibt sichtbar und exportierbar. Ihre Daten werden wegen Nichtzahlung niemals gelöscht — Sie brauchen sie für das Finanzamt.",
+        q: "Was passiert bei der Kundenabschaffung?",
+        a: "Nach dem der Reparatur Prozess abgeschafft wird, wird das Geld automatisch an die Kunde zurrück geschickt",
       },
       {
         q: "Wo liegen die Daten?",
-        a: "Server und Datenbanken stehen in Deutschland. Die Daten jeder Werkstatt sind vollständig getrennt, und mit FleetFix wird ein AVV gemäß DSGVO abgeschlossen.",
+        a: "Alle voraussätzliche Daten werden auf unseren Servern gespeichert, dabei müssen sie keine unnötigen Datein auf ihren Gerät behalten.",
       },
       {
-        q: "Was kosten SMS?",
-        a: "Jeder Tarif enthält ein monatliches SMS-Paket. Darüber hinaus zahlen Sie pro einzelne Nachricht.",
+        q: "Was passiert mit nicht abgeschlossenen arbeiten, wenn der abonnement abgeluafen ist?",
+        a: "Jeder Tarif enthält eine möglichkeit, die Prozesse abzuschliesen, auch wenn der Abonnement abgelaufen ist, dabei sind neue Anmeldungen nicht zu verfügung.",
       },
     ],
   },
